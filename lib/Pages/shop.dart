@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
-
+import 'package:ecommerce_app/Pages/category_page.dart';
 import 'package:flutter/material.dart';
+import 'package:page_transition/page_transition.dart';
 
 class Shop extends StatefulWidget {
   const Shop({super.key});
@@ -45,7 +46,7 @@ class _ShopState extends State<Shop> {
                         children: [
                           IconButton(
                             onPressed: () {
-                              Navigator.pop(context); 
+                              Navigator.pop(context);
                             },
                             icon: Icon(Icons.favorite_rounded),
                             color: Colors.white,
@@ -129,24 +130,28 @@ class _ShopState extends State<Shop> {
                           CategoryWidget(
                             image: 'assets/beauty.jpeg',
                             category: 'Beauty',
+                            tag: 'Beauty',
                           ),
-                           CategoryWidget(
+                          CategoryWidget(
                             image: 'assets/cloth.jpg',
                             category: 'Clothes',
+                            tag: 'Clothes',
                           ),
-                           CategoryWidget(
+                          CategoryWidget(
                             image: 'assets/glasses.jpg',
                             category: 'Glasses',
+                            tag: 'Glasses',
                           ),
-                           CategoryWidget(
+                          CategoryWidget(
                             image: 'assets/perfume.jpeg',
                             category: 'Perfume',
+                            tag: 'Perfume',
                           ),
                         ],
                       ),
                     ),
-          SizedBox(height: 40,),
-                        //Best Selling Categories
+                    SizedBox(height: 40),
+                    //Best Selling Categories
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -178,15 +183,15 @@ class _ShopState extends State<Shop> {
                             image: 'assets/beauty.jpeg',
                             category: 'Beauty',
                           ),
-                           BestSellingCategory(
+                          BestSellingCategory(
                             image: 'assets/cloth.jpg',
                             category: 'Clothes',
                           ),
-                           BestSellingCategory(
+                          BestSellingCategory(
                             image: 'assets/glasses.jpg',
                             category: 'Glasses',
                           ),
-                           BestSellingCategory(
+                          BestSellingCategory(
                             image: 'assets/perfume.jpeg',
                             category: 'Perfume',
                           ),
@@ -209,41 +214,60 @@ class CategoryWidget extends StatelessWidget {
     super.key,
     required this.image,
     required this.category,
+    required this.tag,
   });
   final String image;
   final String category;
+  final String tag;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(right: 20),
-      child: AspectRatio(
-        aspectRatio: 1.5 / 2,
-        child: Container(
-          decoration: BoxDecoration(
-            // color: Colors.red,
-            image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Container(
-            padding: EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              gradient: LinearGradient(
-                begin: Alignment.bottomRight,
-                colors: [
-                  Colors.black.withOpacity(.3),
-                  Colors.black.withOpacity(.2),
-                ],
-              ),
+    return Hero(
+      tag: tag,
+      child: GestureDetector(
+        onTap: () {
+          Navigator.push(
+            context,
+            PageTransition(
+              type: PageTransitionType.fade,
+              child: CategoryPage(image: image, category: category, tag: tag),
             ),
-            child: Align(
-              alignment: Alignment.bottomLeft,
-              child: Text(
-                category,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
+          );
+        },
+        child: Container(
+          margin: EdgeInsets.only(right: 20),
+          child: AspectRatio(
+            aspectRatio: 1.5 / 2,
+            child: Container(
+              decoration: BoxDecoration(
+                // color: Colors.red,
+                image: DecorationImage(
+                  image: AssetImage(image),
+                  fit: BoxFit.cover,
+                ),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Container(
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  gradient: LinearGradient(
+                    begin: Alignment.bottomRight,
+                    colors: [
+                      Colors.black.withOpacity(.3),
+                      Colors.black.withOpacity(.2),
+                    ],
+                  ),
+                ),
+                child: Align(
+                  alignment: Alignment.bottomLeft,
+                  child: Text(
+                    category,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -253,7 +277,6 @@ class CategoryWidget extends StatelessWidget {
     );
   }
 }
-
 
 class BestSellingCategory extends StatelessWidget {
   const BestSellingCategory({
