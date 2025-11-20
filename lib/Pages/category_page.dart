@@ -1,6 +1,8 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:ecommerce_app/Pages/carousel_page.dart';
 import 'package:flutter/material.dart';
+import 'package:page_transition/page_transition.dart';
 
 class CategoryPage extends StatefulWidget {
   const CategoryPage({
@@ -221,12 +223,22 @@ final String title;
                     ),
                   ],
                 ),
-                CircleAvatar(
-                  radius: 20,
-                  backgroundColor: Colors.white,
-                  child: Icon(Icons.add_shopping_cart, size: 16),
+                GestureDetector(
+                    onTap: () {
+        Navigator.push(context,
+         PageTransition(type: PageTransitionType.fade,
+         child: CarouselPage()
+         ),
+         
+         );
+      },
+                  child: CircleAvatar(
+                    radius: 20,
+                    backgroundColor: Colors.white,
+                    child: Icon(Icons.add_shopping_cart, size: 16),
+                  ),
                 ),
-
+    
               ],
             ),
            
